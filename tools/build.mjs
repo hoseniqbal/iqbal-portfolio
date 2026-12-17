@@ -42,6 +42,23 @@ const workCards = C.featured.map((p, i) => `
         </div>
       </a>`).join("");
 
+const AIP = C.ai_projects || [];
+const aiProjects = AIP.length ? `
+    <div class="aip reveal">
+      <h3 class="aip-title">AI products I've built</h3>
+      <div class="aip-grid">${AIP.map((p, i) => `
+        <a class="aip-card reveal" style="--d:${i * 80}ms" href="${e(p.url)}" target="_blank" rel="noopener">
+          <div class="aip-shot"><img src="${e(p.image)}" alt="${e(p.name)}, built by Iqbal Hossen" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="aip-body">
+            <div class="work-meta">${(p.tags || []).map((t, j) => `<span class="tag${j ? " alt" : ""}">${e(t)}</span>`).join("")}</div>
+            <h4>${e(p.name)}</h4>
+            <p>${e(p.desc)}</p>
+            <span class="visit">Visit ${e(p.label || host(p.url))}${ARROW}</span>
+          </div>
+        </a>`).join("")}
+      </div>
+    </div>` : "";
+
 const TOTAL = C.index.reduce((n, c) => n + c.sites.length, 0);
 const indexCols = C.index.map((c) => `<div class="index-col"><h4>${e(c.title)}</h4><ul>${c.sites.map((s) => `<li><a href="https://${e(s)}" target="_blank" rel="noopener nofollow">${e(s)}</a></li>`).join("")}</ul></div>`).join("");
 
@@ -142,7 +159,7 @@ const page = `<!doctype html>
 
 <header class="header">
   <nav class="wrap nav" aria-label="Main">
-    <a class="brand" href="/" aria-label="Iqbal Hossen, home"><span class="brand-mark" aria-hidden="true">i</span><span>Iqbal Hossen<small>Shopify · WordPress · GHL</small></span></a>
+    <a class="brand" href="/" aria-label="Iqbal Hossen, home"><span class="brand-mark" aria-hidden="true">i</span><span>Iqbal Hossen<small>Shopify · WordPress · AI</small></span></a>
     <ul class="nav-links" id="nav-links">
       <li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#ai">AI</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li>
     </ul>
@@ -270,7 +287,7 @@ const page = `<!doctype html>
         </div>
         <div class="ai-tools"><span>Claude</span><span>ChatGPT</span><span>Higgsfield</span><span>Custom APIs</span><span>GHL Conversation AI</span></div>
       </div>
-    </div>
+    </div>${aiProjects}
   </div>
 </section>
 

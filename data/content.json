@@ -16,6 +16,11 @@
     "countries": "17+"
   },
 
+  "ai_projects": [
+    {"name":"Posidar","url":"https://posidar.com/","image":"/assets/work/posidar.webp","tags":["AI product","Full platform"],"label":"posidar.com","desc":"An AI powered gift service that turns a person's birth chart into an original song with their name in the lyrics. I built the platform behind it: the order flow in several languages and currencies, a private listening page for every song, and the AI workflow that produces each track, with a human check before delivery."},
+    {"name":"Bot Traffic Shield Pro","url":"https://wordpress.org/plugins/bot-traffic-shield/","image":"/assets/work/bot-traffic-shield.webp","tags":["WordPress plugin","AI crawler protection"],"label":"WordPress.org","desc":"A WordPress plugin that blocks AI crawlers and bad bots, built with the WordPress Satkhira team. I built the Pro analytics and reports: traffic by URL, a bot heatmap, a robots.txt manager, bandwidth and AI crawler reports."}
+  ],
+
   "featured": [
     {"name":"Just Peloponnes","url":"https://just-peloponnes.de/pages/olivenol-ads","image":"/assets/work/justpeloponnes.webp","cat":"landing","tags":["Shopify","Ad landing page"],"market":"Germany","desc":"Ad landing page for a family olive oil brand from the Peloponnese, built to convert cold Meta traffic."},
     {"name":"PHOEBÉ Kollagen","url":"https://www.phoebecare.de/pages/kollagen-pur-pulver-30-sticks","image":"/assets/work/phoebe.webp","cat":"landing","tags":["Shopify","Product page"],"market":"Germany","desc":"Collagen supplement page with bundle selector, per stick pricing and trust sections."},

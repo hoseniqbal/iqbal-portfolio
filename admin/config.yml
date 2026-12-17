@@ -39,6 +39,18 @@ collections:
               - { name: websites, label: "Websites delivered (e.g. 150+)", widget: string }
               - { name: years, label: "Years of experience (e.g. 5+)", widget: string }
               - { name: countries, label: "Client countries (e.g. 17+)", widget: string }
+          - name: ai_projects
+            label: AI products (cards in the AI section)
+            label_singular: AI product
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: url, label: "Live URL", widget: string }
+              - { name: image, label: "Screenshot (800 x 500)", widget: image }
+              - { name: tags, label: "Tags (2 work best)", widget: list }
+              - { name: label, label: "Link label (e.g. posidar.com)", widget: string }
+              - { name: desc, label: Description, widget: text }
           - name: featured
             label: Projects (portfolio cards)
             label_singular: Project
