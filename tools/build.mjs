@@ -125,6 +125,8 @@ const page = `<!doctype html>
 <title>${e(TITLE)}</title>
 <meta name="description" content="${e(DESC)}">
 <link rel="canonical" href="${SITE}/">
+<meta name="google-site-verification" content="EFW9WAFwdJEOQPBdWGME260IIKbSlYx33aZ10Dtypek">
+<link rel="alternate" type="application/rss+xml" title="Iqbal Hossen blog" href="${SITE}/blog/rss.xml">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="author" content="Iqbal Hossen">
 <meta name="theme-color" content="#F5F3EE">
@@ -161,7 +163,7 @@ const page = `<!doctype html>
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="/" aria-label="Iqbal Hossen, home"><span class="brand-mark" aria-hidden="true">i</span><span>Iqbal Hossen<small>Shopify · WordPress · AI</small></span></a>
     <ul class="nav-links" id="nav-links">
-      <li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#ai">AI</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li><li><a href="/agencies">For agencies</a></li>
+      <li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#ai">AI</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li><li><a href="/blog">Blog</a></li><li><a href="/agencies">For agencies</a></li>
     </ul>
     <div class="nav-cta">
       <a class="btn btn-ghost btn-sm hide-m" href="${e(C.fiverr)}" target="_blank" rel="noopener">Fiverr profile</a>
@@ -429,7 +431,7 @@ const page = `<!doctype html>
   <div class="wrap">
     <div class="footer-top">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">i</span><span>Iqbal Hossen<small>Shopify · WordPress · GHL developer</small></span></a>
-      <nav aria-label="Footer"><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="/agencies">For agencies</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Footer"><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="/blog">Blog</a><a href="/agencies">For agencies</a><a href="#contact">Contact</a></nav>
     </div>
     <div class="footer-bottom"><span>© ${new Date().getFullYear()} Iqbal Hossen. All rights reserved.</span><span>Screenshots show live client websites.</span></div>
   </div>
@@ -458,8 +460,12 @@ const { buildAgencies } = await import("./agencies.mjs");
 const AG = buildAgencies({ C, SITE, WA, V, S, e, wa, host, ARROW, WA_ICON, STAR });
 if (/[\u2013\u2014]/.test(AG)) { console.error("Long dash found in agencies page."); process.exit(1); }
 fs.writeFileSync(path.join(OUT, "agencies.html"), AG);
+const { buildBlog } = await import("./blog.mjs");
+const POSTS = buildBlog({ ROOT, OUT, SITE, WA, V, e, wa, WA_ICON, ARROW });
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>${SITE}/blog</loc><lastmod>${POSTS[0]?.updated || POSTS[0]?.date || TODAY}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+${POSTS.map((p) => `  <url><loc>${SITE}/blog/${p.slug}</loc><lastmod>${p.updated || p.date}</lastmod><priority>0.6</priority></url>`).join("\n")}
   <url><loc>${SITE}/agencies</loc><lastmod>${TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>${SITE}/</loc><lastmod>${TODAY}</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
     <image:image><image:loc>${SITE}/assets/img/iqbal-workspace.webp</image:loc></image:image>

@@ -110,7 +110,7 @@ export function buildAgencies({ C, SITE, WA, V, S, e, wa, host, ARROW, WA_ICON, 
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="/" aria-label="Iqbal Hossen, home"><span class="brand-mark" aria-hidden="true">i</span><span>Iqbal Hossen<small>For agencies</small></span></a>
     <ul class="nav-links" id="nav-links">
-      <li><a href="#how">How it works</a></li><li><a href="#handoff">What I take on</a></li><li><a href="#work">Work</a></li><li><a href="#rates">Rates</a></li><li><a href="#faq">FAQ</a></li><li><a href="/">Main site</a></li>
+      <li><a href="#how">How it works</a></li><li><a href="#handoff">What I take on</a></li><li><a href="#work">Work</a></li><li><a href="#rates">Rates</a></li><li><a href="#faq">FAQ</a></li><li><a href="/blog">Blog</a></li><li><a href="/">Main site</a></li>
     </ul>
     <div class="nav-cta">
       <a class="btn btn-ghost btn-sm hide-m" href="#contact">Send a trial task</a>

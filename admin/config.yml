@@ -8,11 +8,30 @@ backend:
     update: "Update {{slug}} from dashboard"
 media_folder: assets/work
 public_folder: /assets/work
-site_url: https://iqbalhossen.vercel.app
-display_url: https://iqbalhossen.vercel.app
+site_url: https://www.iqbalbuilds.com
+display_url: https://www.iqbalbuilds.com
 locale: en
 
 collections:
+  - name: posts
+    label: Blog posts
+    label_singular: Blog post
+    folder: posts
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    sortable_fields: [date, title]
+    summary: "{{date}}: {{title}}"
+    preview_path: "blog/{{slug}}"
+    fields:
+      - { name: title, label: "Title (under 65 characters works best on Google)", widget: string }
+      - { name: description, label: "Short description for Google (one sentence, under 160 characters)", widget: text }
+      - { name: date, label: "Publish date (posts with a future date stay hidden until then)", widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { name: updated, label: "Last updated (optional)", widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: tags, label: "Tags, comma separated (first one shows on the list)", widget: string, required: false }
+      - { name: draft, label: "Draft (hidden from the site)", widget: boolean, default: false, required: false }
+      - { name: body, label: "Post text", widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list, code], editor_components: [] }
   - name: site
     label: Website content
     files:
