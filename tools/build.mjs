@@ -163,7 +163,7 @@ const page = `<!doctype html>
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="/" aria-label="Iqbal Hossen, home"><span class="brand-mark" aria-hidden="true">i</span><span>Iqbal Hossen<small>Shopify · WordPress · AI</small></span></a>
     <ul class="nav-links" id="nav-links">
-      <li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#ai">AI</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li><li><a href="/blog">Blog</a></li><li><a href="/agencies">For agencies</a></li>
+      <li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#about">About</a></li><li><a href="/blog">Blog</a></li><li><a href="/agencies">For agencies</a></li>
     </ul>
     <div class="nav-cta">
       <a class="btn btn-ghost btn-sm hide-m" href="${e(C.fiverr)}" target="_blank" rel="noopener">Fiverr profile</a>

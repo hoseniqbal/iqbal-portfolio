@@ -698,3 +698,7 @@ ol.process{list-style:none;margin:0;padding:0}
 .post-more ul{margin:0;padding-left:20px}
 .post-more a{color:var(--accent)}
 @media (max-width:640px){.blog-index{padding:48px 20px 72px}.post-list a{padding:22px}.post{padding:32px 20px 72px}.post-body{font-size:17px}}
+/* nav never wraps */
+.nav-links a,.brand small,.nav-cta .btn{white-space:nowrap}
+@media (max-width:1240px) and (min-width:961px){.nav-links{gap:22px}.nav-links a{font-size:14.5px}}
+@media (max-width:1160px){.nav-cta .hide-m{display:none}}
