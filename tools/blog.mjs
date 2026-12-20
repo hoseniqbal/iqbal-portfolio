@@ -90,6 +90,16 @@ export function buildBlog({ ROOT, OUT, SITE, WA, V, e, wa, WA_ICON, ARROW }) {
     .filter((p) => p.date <= (process.env.BLOG_TODAY || new Date().toISOString().slice(0, 10)))
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 
+  // A post must never link to a post that goes live later (the link would 404 until then).
+  const all = fs.readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => parse(path.join(dir, f))).filter(Boolean);
+  const dateOf = Object.fromEntries(all.map((p) => [p.slug, p.date]));
+  for (const p of all) for (const [, slug] of p.body.matchAll(/\]\(\/blog\/([a-z0-9-]+)\)/g)) {
+    if (!dateOf[slug]) throw new Error(`${p.slug} links to missing post ${slug}`);
+    if (dateOf[slug] > p.date) throw new Error(`${p.slug} (${p.date}) links to ${slug}, which is only published on ${dateOf[slug]}`);
+  }
+  const dates = all.map((p) => p.date); const dup = dates.find((d, i) => dates.indexOf(d) !== i);
+  if (dup) console.warn(`Note: two posts share the date ${dup}`);
+
   const HELLO = "Hi Iqbal, I read your blog and I'd like to talk about my website.";
 
   const shell = ({ title, desc, url, type = "website", ld, body, image = `${SITE}/assets/img/og.jpg` }) => `<!doctype html>

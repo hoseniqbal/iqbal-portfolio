@@ -255,3 +255,91 @@ after = photo(0, 0, 186, 100) + text(0, 126, "Roof leak? We fix it fast.", 13, I
 save("local-before-after", svg(text(305, 70, "Before", 30, RED, 700, "middle") + text(895, 70, "After", 30, ACC, 700, "middle")
                                + phone(190, 100, before) + phone(780, 100, after) + arrow(470, 330, 730, 330, curve=40), 1200, 600))
 print("svgs written to", OUT)
+
+
+# ---- reusable layouts for the daily posts ----
+def checklist_scene(name, heading, items, phone_inner, flip=False, blob_color=SOFT):
+    px, cx = (790, 150) if flip else (230, 590)
+    card = f'<g filter="url(#sh)">{rect(cx, 130, 450, 70 + 62 * len(items), CARD, 20)}</g>' + text(cx + 34, 180, heading, 24, INK, 700)
+    for i, t in enumerate(items):
+        card += check(cx + 50, 226 + i * 62, 15) + text(cx + 78, 233 + i * 62, t, 20, INK2, 600)
+    save(name, svg(blob(1000 if not flip else 200, 120, 200, blob_color) + blob(200 if not flip else 1000, 540, 170, "#EDE3CC", .7) + phone(px, 85, phone_inner) + card))
+
+
+def window_scene(name, left_label, left_inner, right_label, right_inner, badge=None):
+    out = blob(600, 330, 250, "#EDE3CC", .5) + browser(110, 160, 380, 300, left_inner, left_label) + arrow(500, 310, 700, 310, curve=50) + browser(710, 160, 380, 300, right_inner, right_label)
+    if badge:
+        out += badge
+    save(name, svg(out))
+
+
+# abandoned cart
+cart_inner = (text(0, 22, "You left this behind", 15, INK, 700) + photo(0, 36, 186, 110) + text(0, 172, "Linen Shirt, $64", 14, INK2, 600)
+              + button(0, 190, 186, 42, "Return to cart", size=15) + lines(0, 248, [170, 130], 14, 7))
+checklist_scene("abandoned-cart", "Recovery emails", ["1 hour: friendly reminder", "1 day: answer doubts", "3 days: last nudge", "Stop when they buy"], cart_inner)
+
+# quote form
+form_inner = (text(0, 22, "Get a free quote", 16, INK, 700) + "".join(rect(0, 40 + i * 50, 186, 38, PAPER2, 8) for i in range(4))
+              + button(0, 250, 186, 44, "Send request", size=15) + text(0, 320, "We reply within 2 hours", 11, MUTED, 600))
+checklist_scene("quote-form", "Forms people finish", ["4 fields or fewer", "Photo upload optional", "Clear reply time", "Works on phones"], form_inner, flip=True)
+
+# outsource vs hire
+def scale_scene():
+    beam = f'<g transform="translate(600,250) rotate(-6)">{rect(-300, -6, 600, 12, INK, 6)}</g>'
+    left = f'<g filter="url(#sh)">{rect(190, 300, 260, 180, CARD, 18)}</g>' + text(320, 360, "Hire in-house", 22, INK, 700, "middle") + lines(230, 388, [180, 140], 18, 9)
+    right = f'<g filter="url(#sh)">{rect(750, 260, 260, 180, CARD, 18)}</g>' + text(880, 320, "Outsource", 22, ACC, 700, "middle") + lines(790, 348, [180, 140], 18, 9, "#BFD8CF")
+    post = rect(592, 250, 16, 280, INK2, 6) + rect(520, 520, 160, 16, INK2, 8)
+    save("outsource-vs-hire", svg(blob(600, 330, 260, SOFT, .8) + post + beam + left + right))
+scale_scene()
+
+# google business profile
+gbp_inner = (rect(0, 0, 186, 90, "#CFE1D9", 10) + f'<circle cx="93" cy="45" r="18" fill="{RED}"/><circle cx="93" cy="42" r="7" fill="#fff"/>'
+             + text(0, 118, "Ridgeline Roofing", 15, INK, 700) + stars(0, 128, size=13) + text(0, 166, "Roofer, Omaha", 12, MUTED, 600)
+             + button(0, 180, 88, 38, "Call", size=14) + button(98, 180, 88, 38, "Route", PAPER2, INK, 14) + lines(0, 236, [170, 140, 150], 14, 7))
+checklist_scene("google-business-profile", "Profile essentials", ["Right category", "Service area set", "Hours and phone", "Real job photos", "Weekly updates"], gbp_inner)
+
+# shipping and returns
+pol_inner = (text(0, 22, "Shipping and returns", 15, INK, 700) + f'<g transform="translate(0,40)">{rect(0, 8, 34, 22, ACC, 4)}{rect(34, 14, 16, 16, ACC, 3)}<circle cx="10" cy="32" r="5" fill="{INK}"/><circle cx="40" cy="32" r="5" fill="{INK}"/></g>'
+             + lines(62, 48, [110, 80], 14, 7) + rect(0, 100, 186, 70, SOFT, 10) + lines(14, 116, [150, 120, 130], 14, 7, "#BFD8CF") + rect(0, 184, 186, 70, PAPER2, 10) + lines(14, 200, [150, 110], 14, 7))
+checklist_scene("shipping-returns", "Answer before they ask", ["Delivery times by region", "Costs in a simple table", "How to return, in steps", "Who pays return postage"], pol_inner, flip=True)
+
+# wordpress maintenance
+maint = "".join(rect(40, 30 + i * 52, 300, 40, PAPER2, 10) + check(318, 50 + i * 52, 12) + rect(56, 46 + i * 52, w, 9, LINE, 4) for i, w in enumerate([150, 190, 130, 170]))
+backup = f'<g transform="translate(150,40)"><path d="M0 60 a40 40 0 1 1 10 26" fill="none" stroke="{ACC}" stroke-width="12" stroke-linecap="round"/><path d="M-14 50 L2 70 L18 52" fill="none" stroke="{ACC}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>'
+window_scene("wordpress-maintenance", "yoursite.com/wp-admin", maint, "backup saved", backup + text(190, 200, "Daily backup", 22, INK, 700, "middle") + lines(90, 222, [200, 150], 16, 9),
+             badge=wrench(1090, 150, .6))
+
+# product photos
+cam = (f'<g transform="translate(520,230)"><g filter="url(#sh)">{rect(0, 30, 200, 130, INK, 22)}</g>{rect(60, 12, 80, 30, INK, 8)}'
+       f'<circle cx="100" cy="95" r="44" fill="{INK2}"/><circle cx="100" cy="95" r="30" fill="#9CC3B4"/><circle cx="160" cy="58" r="7" fill="{GOLD}"/></g>')
+shots = "".join(f'<g filter="url(#sh)">{rect(x, y, 190, 150, CARD, 14)}</g>' + photo(x + 12, y + 12, 166, 126, 8) for x, y in [(150, 120), (150, 330), (860, 140), (860, 350)])
+save("product-photos", svg(blob(600, 330, 230, SOFT) + shots + cam))
+
+# contact form local quote reuse handled above; white-label pricing
+def price_cards():
+    out = blob(600, 330, 260, "#EDE3CC", .5)
+    for i, (t, sub, c) in enumerate([("Hourly", "small fixes", PAPER2), ("Fixed quote", "defined tasks", SOFT), ("Monthly hours", "steady work", "#CFE1D9")]):
+        x = 140 + i * 320
+        out += f'<g filter="url(#sh)">{rect(x, 150 + (0 if i != 1 else -30), 280, 340, CARD, 22)}</g>'
+        y = 150 + (0 if i != 1 else -30)
+        out += rect(x + 30, y + 30, 220, 90, c, 14) + text(x + 140, y + 84, "$", 40, ACC if i == 1 else INK2, 700, "middle")
+        out += text(x + 140, y + 165, t, 24, INK, 700, "middle") + text(x + 140, y + 195, sub, 17, MUTED, 600, "middle")
+        out += lines(x + 50, y + 230, [180, 150, 160], 18, 9)
+    save("white-label-pricing", svg(out))
+price_cards()
+
+# shopify seo
+serp = "".join(rect(30, 24 + i * 82, 120, 10, "#9CC3B4", 5) + rect(30, 42 + i * 82, 260, 14, ACC if i == 0 else INK2, 7, op=1 if i == 0 else .35) + lines(30, 64 + i * 82, [280, 220], 13, 7) for i in range(3))
+mag = f'<g transform="translate(1000,150)"><circle r="46" fill="none" stroke="{GOLD}" stroke-width="14"/><line x1="34" y1="34" x2="80" y2="80" stroke="{GOLD}" stroke-width="16" stroke-linecap="round"/></g>'
+coll = text(30, 40, "Collection: Linen Shirts", 18, INK, 700) + "".join(photo(30 + (i % 3) * 104, 60 + (i // 3) * 104, 92, 92, 8) for i in range(6))
+window_scene("shopify-seo", "google.com/search", serp, "store.com/collections/linen", coll, badge=mag)
+
+# hacked wordpress
+warn = f'<g transform="translate(190,60)"><path d="M0 -50 L56 50 H-56 Z" fill="{RED}"/><rect x="-6" y="-18" width="12" height="40" rx="6" fill="#fff"/><circle cx="0" cy="36" r="7" fill="#fff"/></g>' + lines(80, 140, [220, 180, 200], 18, 9)
+clean = f'<g transform="translate(190,70)"><path d="M0 -50 l46 16 v28 c0 28 -20 46 -46 58 c-26 -12 -46 -30 -46 -58 v-28 z" fill="{ACC}"/><path d="M-18 4 l12 13 l26 -28" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>' + lines(80, 150, [220, 180, 200], 18, 9, "#BFD8CF")
+window_scene("hacked-wordpress", "yoursite.com", warn, "yoursite.com (cleaned)", clean)
+
+# service pages
+svc = (text(0, 22, "Our services", 15, INK, 700) + "".join(rect(0, 38 + i * 56, 186, 46, SOFT if i % 2 == 0 else PAPER2, 10) + rect(14, 56 + i * 56, 110, 9, INK2, 4, op=.6) + text(170, 66 + i * 56, "›", 20, ACC, 700, "end") for i in range(5)))
+checklist_scene("service-pages", "One page per service", ["Matches what people search", "Own photos and prices", "Clear call to action", "Linked from the menu"], svc)
+print("daily scenes done")
