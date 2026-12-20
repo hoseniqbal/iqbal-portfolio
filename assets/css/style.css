@@ -658,3 +658,8 @@ ol.process{list-style:none;margin:0;padding:0}
 .agencies #why.section.tight{padding-top:104px}
 @media (max-width:960px){.ag-hero{padding:48px 0 72px}.ag-hero .hero-grid{gap:48px}.agencies #why.section.tight{padding-top:80px}}
 @media (max-width:640px){.agencies .nav{height:72px}.ag-hero{padding:32px 0 56px}.ag-hero h1{font-size:clamp(38px,10vw,48px);line-height:1.12}.ag-hero .proof{border-top:1px solid var(--line);padding:14px 4px;margin-top:32px;gap:0}.agencies #why.section.tight{padding-top:64px}}
+/* agencies: balanced copy, full-width pricing */
+.agencies .sec-head p,.agencies .lead{text-wrap:pretty}
+.agencies .sec-head p{text-wrap:balance}
+.agencies .sec-head p a{white-space:nowrap}
+@media (min-width:961px){.agencies .ag-prices{max-width:none;grid-template-columns:repeat(3,1fr);gap:22px}}
