@@ -204,8 +204,11 @@
       var v = function (n) { return (form.elements[n].value || "").trim(); };
       var name = v("name");
       if (!name) { form.elements.name.focus(); form.elements.name.style.borderColor = "#C2410C"; return; }
-      var lines = ["Hi Iqbal, I'm " + name + ".", "I need: " + v("type"), "Budget: " + v("budget")];
-      if (v("site")) lines.push("Website: " + v("site"));
+      var agency = form.getAttribute("data-mode") === "agency";
+      var lines = agency
+        ? ["Hi Iqbal, I'm " + name + (v("site") ? " from " + v("site") : "") + ". I run an agency.", "Platform: " + v("type"), "Amount of work: " + v("budget")]
+        : ["Hi Iqbal, I'm " + name + ".", "I need: " + v("type"), "Budget: " + v("budget")];
+      if (!agency && v("site")) lines.push("Website: " + v("site"));
       if (v("msg")) lines.push("", v("msg"));
       if (win.va) { try { win.va("event", { name: "brief_submit" }); } catch (e) {} }
       win.open("https://wa.me/" + win.WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");

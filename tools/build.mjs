@@ -161,7 +161,7 @@ const page = `<!doctype html>
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="/" aria-label="Iqbal Hossen, home"><span class="brand-mark" aria-hidden="true">i</span><span>Iqbal Hossen<small>Shopify · WordPress · AI</small></span></a>
     <ul class="nav-links" id="nav-links">
-      <li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#ai">AI</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li>
+      <li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#ai">AI</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li><li><a href="/agencies">For agencies</a></li>
     </ul>
     <div class="nav-cta">
       <a class="btn btn-ghost btn-sm hide-m" href="${e(C.fiverr)}" target="_blank" rel="noopener">Fiverr profile</a>
@@ -299,6 +299,7 @@ const page = `<!doctype html>
       <li class="step reveal" style="--d:200ms"><h3>Build with updates</h3><p>I build on a draft theme or staging site, so your live store is never touched until you approve.</p></li>
       <li class="step reveal" style="--d:300ms"><h3>Launch and support</h3><p>We go live together. Small fixes after launch are included, and you get a simple handover.</p></li>
     </ol>
+    <a class="ag-strip reveal" href="/agencies"><span class="eyebrow">For agencies</span><b>Run an agency? I work as your white-label Shopify and WordPress developer, overnight.</b><span class="visit">See how it works ${ARROW}</span></a>
   </div>
 </section>
 
@@ -428,7 +429,7 @@ const page = `<!doctype html>
   <div class="wrap">
     <div class="footer-top">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">i</span><span>Iqbal Hossen<small>Shopify · WordPress · GHL developer</small></span></a>
-      <nav aria-label="Footer"><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Footer"><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="/agencies">For agencies</a><a href="#contact">Contact</a></nav>
     </div>
     <div class="footer-bottom"><span>© ${new Date().getFullYear()} Iqbal Hossen. All rights reserved.</span><span>Screenshots show live client websites.</span></div>
   </div>
@@ -453,8 +454,13 @@ fs.mkdirSync(OUT, { recursive: true });
 const copy = (rel) => { const src = path.join(ROOT, rel); if (fs.existsSync(src)) fs.cpSync(src, path.join(OUT, rel), { recursive: true }); };
 ["assets", "admin", "404.html", "favicon.svg", "favicon.ico", "favicon-32.png", "apple-touch-icon.png", "site.webmanifest", "llms.txt"].forEach(copy);
 fs.writeFileSync(path.join(OUT, "index.html"), page);
+const { buildAgencies } = await import("./agencies.mjs");
+const AG = buildAgencies({ C, SITE, WA, V, S, e, wa, host, ARROW, WA_ICON, STAR });
+if (/[\u2013\u2014]/.test(AG)) { console.error("Long dash found in agencies page."); process.exit(1); }
+fs.writeFileSync(path.join(OUT, "agencies.html"), AG);
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>${SITE}/agencies</loc><lastmod>${TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>${SITE}/</loc><lastmod>${TODAY}</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
     <image:image><image:loc>${SITE}/assets/img/iqbal-workspace.webp</image:loc></image:image>
 ${C.featured.map((p) => `    <image:image><image:loc>${SITE}${e(p.image)}</image:loc></image:image>`).join("\n")}
