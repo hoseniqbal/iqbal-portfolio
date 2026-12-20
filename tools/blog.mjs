@@ -47,6 +47,11 @@ function md(src, e) {
       list.items.push(m[1]);
       continue;
     }
+    if ((m = l.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) {
+      flushPara(); flushList();
+      out.push(`<figure><img src="${e(m[2])}" alt="${e(m[1])}" loading="lazy" width="1200" height="600">${m[1] ? `<figcaption>${e(m[1])}</figcaption>` : ""}</figure>`);
+      continue;
+    }
     if ((m = l.match(/^>\s?(.*)$/))) { flushPara(); flushList(); out.push(`<blockquote><p>${inline(m[1], e)}</p></blockquote>`); continue; }
     flushList();
     para.push(l.trim());
@@ -75,13 +80,14 @@ function parse(file) {
   return { ...meta, slug, body: m[2], tags: (meta.tags || "").split(",").map((t) => t.trim()).filter(Boolean), minutes: Math.max(2, Math.round(words / 220)) };
 }
 
+const ogOf = (SITE, img) => img ? SITE + img.replace(/\.(webp|png|svg)$/, ".jpg") : `${SITE}/assets/img/og.jpg`;
 const fmtDate = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 export function buildBlog({ ROOT, OUT, SITE, WA, V, e, wa, WA_ICON, ARROW }) {
   const dir = path.join(ROOT, "posts");
   if (!fs.existsSync(dir)) return [];
   const posts = fs.readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => parse(path.join(dir, f))).filter(Boolean)
-    .filter((p) => p.date <= new Date().toISOString().slice(0, 10))
+    .filter((p) => p.date <= (process.env.BLOG_TODAY || new Date().toISOString().slice(0, 10)))
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 
   const HELLO = "Hi Iqbal, I read your blog and I'd like to talk about my website.";
@@ -162,7 +168,7 @@ ${body}
     const ld = {
       "@context": "https://schema.org",
       "@graph": [
-        { "@type": "BlogPosting", headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated || p.date, author: person, publisher: person, mainEntityOfPage: url, url, image: `${SITE}/assets/img/og.jpg`, keywords: p.tags.join(", ") },
+        { "@type": "BlogPosting", headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated || p.date, author: person, publisher: person, mainEntityOfPage: url, url, image: ogOf(SITE, p.image), keywords: p.tags.join(", ") },
         { "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
           { "@type": "ListItem", position: 2, name: "Blog", item: SITE + "/blog" },
@@ -178,6 +184,7 @@ ${body}
     <p class="post-lead">${e(p.description)}</p>
     <p class="post-meta">By <a href="/#about">Iqbal Hossen</a>, <time datetime="${p.date}">${fmtDate(p.date)}</time>, ${p.minutes} min read</p>
   </header>
+  ${p.image ? `<figure class="post-cover"><img src="${e(p.image)}" alt="${e(p.image_alt || p.title)}" width="1200" height="630" fetchpriority="high"></figure>` : ""}
   <div class="post-body">
 ${md(p.body, e)}
   </div>
@@ -188,7 +195,7 @@ ${md(p.body, e)}
   </aside>
   ${related.length ? `<section class="post-more"><h2>More from the blog</h2><ul>${related.map((q) => `<li><a href="/blog/${q.slug}">${e(q.title)}</a></li>`).join("")}</ul></section>` : ""}
 </article>`;
-    const html = shell({ title: `${p.title} | Iqbal Hossen`, desc: p.description, url, type: "article", ld, body });
+    const html = shell({ title: `${p.title} | Iqbal Hossen`, desc: p.description, url, type: "article", ld, body, image: ogOf(SITE, p.image) });
     if (/[\u2013\u2014]/.test(html)) throw new Error(`Long dash found in post ${p.slug}`);
     fs.writeFileSync(path.join(OUT, "blog", `${p.slug}.html`), html);
   }
@@ -204,7 +211,7 @@ ${md(p.body, e)}
     <p>Plain advice for Shopify store owners, local service businesses and agencies, from real projects. New posts every week.</p>
   </header>
   <ul class="post-list">
-${posts.map((p) => `    <li><a href="/blog/${p.slug}"><span class="pl-meta"><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.tags[0] ? `, ${e(p.tags[0])}` : ""}</span><h2>${e(p.title)}</h2><p>${e(p.description)}</p><span class="visit">Read ${ARROW}</span></a></li>`).join("\n")}
+${posts.map((p) => `    <li><a href="/blog/${p.slug}">${p.image ? `<img class="pl-img" src="${e(p.image)}" alt="" width="1200" height="630" loading="lazy">` : ""}<span class="pl-meta"><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.tags[0] ? `, ${e(p.tags[0])}` : ""}</span><h2>${e(p.title)}</h2><p>${e(p.description)}</p><span class="visit">Read ${ARROW}</span></a></li>`).join("\n")}
   </ul>
 </section>`;
   const idx = shell({ title: idxTitle, desc: idxDesc, url: idxUrl, ld: idxLd, body: idxBody });

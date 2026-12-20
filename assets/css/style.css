@@ -702,3 +702,11 @@ ol.process{list-style:none;margin:0;padding:0}
 .nav-links a,.brand small,.nav-cta .btn{white-space:nowrap}
 @media (max-width:1240px) and (min-width:961px){.nav-links{gap:22px}.nav-links a{font-size:14.5px}}
 @media (max-width:1160px){.nav-cta .hide-m{display:none}}
+.post-cover{margin:0 0 40px}
+.post-cover img,.post-body figure img{width:100%;border-radius:var(--radius);border:1px solid var(--line)}
+.post-body figure{margin:32px 0}
+.post-body figcaption{font-size:14px;color:var(--muted);margin-top:10px;text-align:center}
+.post-list a{display:grid;grid-template-columns:240px 1fr;column-gap:28px;align-items:center}
+.post-list a>:not(.pl-img){grid-column:2}
+.pl-img{grid-row:1 / span 4;width:100%;border-radius:12px;border:1px solid var(--line)}
+@media (max-width:640px){.post-list a{grid-template-columns:1fr}.post-list a>:not(.pl-img){grid-column:1}.pl-img{grid-row:auto;margin-bottom:16px}}

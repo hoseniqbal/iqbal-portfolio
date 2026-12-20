@@ -2,6 +2,8 @@
 title: Why your Shopify ads need a landing page, not a product page
 description: Sending paid traffic to a normal product page wastes money. Here is what a focused Shopify landing page does differently and when it is worth building one.
 date: 2026-12-20
+image: /assets/blog/landing-page.webp
+image_alt: A plain product page on a phone next to a focused landing page with headline, reviews and an add to cart button
 tags: Shopify, Landing pages, Paid ads
 ---
 If you run Meta or TikTok ads for a Shopify store, the page people land on matters as much as the ad itself. Most stores send that traffic to the standard product page their theme gives them. It works, but it rarely works well.

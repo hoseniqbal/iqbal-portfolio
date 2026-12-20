@@ -2,11 +2,15 @@
 title: 7 things a local service business website must do on a phone
 description: Roofers, plumbers, electricians and other local trades get most website visitors on a phone. Here is a simple checklist to stop losing those calls.
 date: 2026-12-18
+image: /assets/blog/local-mobile.webp
+image_alt: A tradesperson's website on a phone with a large call now button and a checklist of mobile essentials
 tags: Local business, WordPress, Mobile
 ---
 If you run a roofing, plumbing, HVAC, electrical or cleaning business, most people who find your website are holding a phone. Often they have a problem right now: a leak, no heat, a broken switch. They will call the first business that makes it easy.
 
 That makes your website less of a brochure and more of a phone line. Here are seven things to check, using nothing but your own phone.
+
+![The same roofing website on a phone, before and after: a big photo and a hidden number, then a clear headline, reviews and a call button](/assets/blog/local-before-after.webp)
 
 ## 1. Your phone number is tappable in the first screen
 

@@ -1,0 +1,26 @@
+# Rebuilds the site every morning so blog posts with today's date go live on their own.
+# It pushes an empty commit; Vercel deploys on every push to main.
+name: Publish scheduled blog posts
+on:
+  schedule:
+    - cron: "15 1 * * *"   # 07:15 Bangladesh time
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for a post dated today
+        id: due
+        run: |
+          TODAY=$(date -u +%F)
+          if grep -l "^date: $TODAY" posts/*.md 2>/dev/null; then echo "due=yes" >> "$GITHUB_OUTPUT"; else echo "due=no" >> "$GITHUB_OUTPUT"; fi
+      - name: Trigger a deploy
+        if: steps.due.outputs.due == 'yes'
+        run: |
+          git config user.name "scheduled-publisher"
+          git config user.email "actions@users.noreply.github.com"
+          git commit --allow-empty -m "Publish scheduled post $(date -u +%F)"
+          git push
