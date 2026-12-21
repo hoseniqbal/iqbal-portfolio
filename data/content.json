@@ -22,6 +22,7 @@
   ],
 
   "featured": [
+    {"name":"Webinar and VIP Funnel","url":"https://monicaluve.co/pages/free-training","image":"/assets/work/webinar-funnel.webp","cat":"landing","tags":["Shopify","Sales funnel"],"market":"Canada","desc":"Webinar registration and VIP upgrade funnel with application and private enrollment pages for a coaching brand."},
     {"name":"Just Peloponnes","url":"https://just-peloponnes.de/pages/olivenol-ads","image":"/assets/work/justpeloponnes.webp","cat":"landing","tags":["Shopify","Ad landing page"],"market":"Germany","desc":"Ad landing page for a family olive oil brand from the Peloponnese, built to convert cold Meta traffic."},
     {"name":"PHOEBÉ Kollagen","url":"https://www.phoebecare.de/pages/kollagen-pur-pulver-30-sticks","image":"/assets/work/phoebe.webp","cat":"landing","tags":["Shopify","Product page"],"market":"Germany","desc":"Collagen supplement page with bundle selector, per stick pricing and trust sections."},
     {"name":"TitanBoard®","url":"https://titanboard.ch/pages/titanboard%C2%AE-schneidebrett-ohne-mikroplastik","image":"/assets/work/titanboard.webp","cat":"landing","tags":["Shopify","Ad landing page"],"market":"Switzerland","desc":"Bilingual landing page for a titanium cutting board, with quantity offers in CHF."},
@@ -69,7 +70,7 @@
   "hourly_rate": "25",
 
   "index": [
-    {"title":"Shopify","sites":["stclairlondon.com","correxiko.com","adkfragrancefarm.com","felinestop.com","nepimi.com","primeflowjournal.com","ostseefolien.shop","just-peloponnes.de","phoebecare.de","titanboard.ch","homardo.de","pheniox.de","tajati.de","smarttassen.de","happyfeedbag.de","dr-wuffy.de","mplus.berlin"]},
+    {"title":"Shopify","sites":["monicaluve.co","stclairlondon.com","correxiko.com","adkfragrancefarm.com","felinestop.com","nepimi.com","primeflowjournal.com","ostseefolien.shop","just-peloponnes.de","phoebecare.de","titanboard.ch","homardo.de","pheniox.de","tajati.de","smarttassen.de","happyfeedbag.de","dr-wuffy.de","mplus.berlin"]},
     {"title":"WordPress","sites":["blunsdonabbey.co.uk","foretwoaccounting.co.uk","foretwogroup.co.uk","medconnectusa.com","healthplansny.com","ampaesthetics.com","soprow.com","che.institute","activecarelink.com.au","techskills.institute","activeit.net.au","ninjatechs.com.au","ultimateitsupport.com.au","alphexpaintingandremodeling.com","berkshireroofs.co.uk","mintmuseum.org","encantatalentmanagement.com","talent-shore.com"]},
     {"title":"WordPress","sites":["globalcitizenshq.com","superchargedoffers.com","bluellama.co.uk","peekabooworld.com","finanzportal24.de","edgewatercustompools.com","ariahandmade.com","maoriental.co.uk","newdayproperties.com","victorvoltage.org","everbrave.com","wisenvesting.com","daddylovesbirthdays.org","publichealthsavvy.com","digitalcctv.com.au","roofersassociation.co.uk","toptechnv.com"]},
     {"title":"WordPress, Wix and more","sites":["goldencoastmed.com","hallfare.com","noblenomads.nl","onthegoterminal.co.uk","reforesttheearth.com","serpadigital.ro","zinohapharmacy.com","giselasa.com","yumohyum.com","book.ceramiccoatingsredding.com","datingisfordummies.com","lunchboxcatering.co.uk","alohatinyhales.com","broughton-group.com"]}
