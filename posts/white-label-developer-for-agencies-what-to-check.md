@@ -1,6 +1,6 @@
 ---
 title: Hiring a white-label developer: what agencies should check first
-description: A practical checklist for agencies outsourcing Shopify or WordPress work under their own brand, from access and staging to time zones and how to run a trial task.
+description: A practical checklist for agencies outsourcing Shopify or WordPress work under their own brand: access, staging, time zones and a trial task.
 date: 2026-12-16
 image: /assets/blog/white-label.webp
 image_alt: Code on a staging site overnight and a morning handover checklist for the agency

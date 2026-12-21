@@ -342,4 +342,21 @@ window_scene("hacked-wordpress", "yoursite.com", warn, "yoursite.com (cleaned)",
 # service pages
 svc = (text(0, 22, "Our services", 15, INK, 700) + "".join(rect(0, 38 + i * 56, 186, 46, SOFT if i % 2 == 0 else PAPER2, 10) + rect(14, 56 + i * 56, 110, 9, INK2, 4, op=.6) + text(170, 66 + i * 56, "›", 20, ACC, 700, "end") for i in range(5)))
 checklist_scene("service-pages", "One page per service", ["Matches what people search", "Own photos and prices", "Clear call to action", "Linked from the menu"], svc)
+# emergency call-out page
+em = (rect(-12, -14, 210, 190, INK2, 14) + f'<circle cx="160" cy="24" r="15" fill="{GOLD}"/><circle cx="153" cy="19" r="13" fill="{INK2}"/>'
+      + text(4, 46, "Burst pipe?", 21, "#fff", 700) + text(4, 72, "We answer until 11pm", 13, "#CFE1D9", 600)
+      + button(4, 96, 178, 50, "Call now", GOLD, INK, 18)
+      + "".join(check(14, 206 + i * 38, 11) + rect(36, 201 + i * 38, w, 10, LINE, 5) for i, w in enumerate([130, 100, 140]))
+      + rect(0, 312, 186, 56, SOFT, 10) + lines(14, 328, [150, 110], 14, 7, "#BFD8CF"))
+checklist_scene("emergency-page", "Answered before they dial", ["Problems you handle", "Area you cover", "Hours you really answer", "Call-out fee explained", "What to do while waiting"], em)
+
+# traffic but no sales
+def funnel_scene():
+    rows = [("Visits", 560, "#CFE1D9", INK), ("Added to cart", 420, "#9CC3B4", INK), ("Reached checkout", 300, ACC, "#fff"), ("Orders", 130, GOLD, "#fff")]
+    inner = "".join(rect(350 - w / 2, 34 + i * 86, w, 62, c, 14) + text(350, 72 + i * 86, t, 21, tc, 700, "middle") for i, (t, w, c, tc) in enumerate(rows))
+    drops = "".join(f'<path d="M{x} {y} c-9 13 -13 19 -13 26 a13 13 0 0 0 26 0 c0 -7 -4 -13 -13 -26 z" fill="{RED}" opacity="{o}"/>' for x, y, o in [(640, 372, 1), (672, 404, .7), (636, 428, .45)])
+    note = f'<g filter="url(#sh)">{rect(850, 330, 250, 120, CARD, 18)}</g>' + cross(884, 368, 15) + text(912, 375, "The leak", 22, INK, 700) + lines(884, 402, [180, 130], 16, 8)
+    save("traffic-no-sales", svg(blob(1000, 160, 200) + blob(150, 540, 170, "#EDE3CC", .7)
+                                 + browser(90, 90, 700, 440, inner, "store analytics") + drops + arrow(845, 390, 695, 390, RED, 4, 0) + note))
+funnel_scene()
 print("daily scenes done")

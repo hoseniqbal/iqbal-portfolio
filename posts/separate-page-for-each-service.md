@@ -1,6 +1,6 @@
 ---
 title: Should a local business have a page for every service?
-description: One page per service helps local businesses show up for more searches and convert more visitors. Here is how to plan service pages without thin or copied content.
+description: One page per service helps local businesses show up for more searches and convert more visitors. Here is how to plan them without thin or copied content.
 date: 2026-12-29
 image: /assets/blog/service-pages.webp
 image_alt: A services menu on a phone with a separate page for each service, next to a checklist

@@ -1,6 +1,6 @@
 ---
 title: WordPress maintenance checklist for small business owners
-description: A simple monthly WordPress maintenance routine: backups, updates, security, speed and forms. Keep your small business site safe without hiring a full time developer.
+description: A monthly WordPress maintenance routine: backups, updates, security, speed and forms. Keep your small business site safe without hiring a full-time dev.
 date: 2026-12-27
 image: /assets/blog/wordpress-maintenance.webp
 image_alt: A WordPress admin checklist with ticks next to a daily backup saved screen
